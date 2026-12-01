@@ -1,0 +1,63 @@
+# ============================================================
+#  CONFIGURAZIONE DEL BOT VINTED
+#  Modifica solo questo file: non serve toccare il codice.
+#  Attenzione: i rientri (gli spazi a sinistra) contano, non toglierli.
+# ============================================================
+
+# Sito Vinted da controllare (vinted.it, vinted.fr, vinted.de ...)
+vinted_domain: vinted.it
+
+# Quanto a lungo lavora ogni esecuzione e ogni quanti secondi controlla.
+# Meglio non scendere sotto i 60 secondi, per non rischiare blocchi.
+run:
+  duration_minutes: 4
+  interval_seconds: 75
+
+# Dove arrivano le notifiche (true = attivo, false = spento).
+# Per Discord serve il secret DISCORD_WEBHOOK_URL.
+notifications:
+  telegram: true
+  discord: false
+
+# ------------------------------------------------------------
+#  LE TUE RICERCHE (ne puoi aggiungere altre copiando il blocco)
+#  Meglio poche ricerche ben mirate che tante generiche.
+# ------------------------------------------------------------
+searches:
+  - name: "iPhone 17 Pro Max 1TB"
+    query: "iphone 17 pro max"
+    price_min: 50
+    price_max: 500
+
+    # Il titolo deve contenere almeno una delle alternative di OGNI riga
+    # (le alternative si separano con il simbolo |).
+    must_include:
+      - "17 pro max|17 promax|17pro max"
+      - "1tb|1 tb|1000gb|1000 gb"
+
+    # Se il titolo contiene una di queste parole, l'annuncio viene scartato.
+    exclude:
+      - "cover"
+      - "custodia"
+      - "pellicola"
+      - "vetro temperato"
+      - "dummy"
+      - "replica"
+      - "finto"
+      - "vetrina"
+      - "scatola vuota"
+      - "solo scatola"
+      - "ricambi"
+      - "guasto"
+      - "non funzionante"
+
+  # Esempio di seconda ricerca (togli il # davanti a ogni riga per attivarla):
+  # - name: "PlayStation 5"
+  #   query: "playstation 5"
+  #   price_min: 100
+  #   price_max: 300
+  #   must_include:
+  #     - "ps5|playstation 5"
+  #   exclude:
+  #     - "controller"
+  #     - "gioco"
