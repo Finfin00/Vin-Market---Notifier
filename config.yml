@@ -16,8 +16,8 @@ run:
 # Dove arrivano le notifiche (true = attivo, false = spento).
 # Per Discord serve il secret DISCORD_WEBHOOK_URL.
 notifications:
-  telegram: true
-  discord: false
+  telegram: false
+  discord: true
 
 # ------------------------------------------------------------
 #  LE TUE RICERCHE (ne puoi aggiungere altre copiando il blocco)
